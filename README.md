@@ -27,14 +27,17 @@ Chạy riêng một app: `pnpm --filter <ten-khach> dev`
 1. Tạo `apps/<ten-khach>/` với `package.json` có `"name": "<ten-khach>"`.
 2. Cho `tsconfig.json` kế thừa `../../tsconfig.base.json`.
 3. Chạy `pnpm install` ở thư mục gốc.
-4. Deploy thành một project riêng, trỏ tên miền `<ten-khach>.everus.io.vn`.
+4. Thêm `wrangler.jsonc`, deploy thành một Worker riêng, trỏ tên miền `<ten-khach>.everus.io.vn`.
 
 ## Deploy
 
-Mỗi app là một project trên Vercel, cùng trỏ về repo này:
+Mỗi app là một Worker trên Cloudflare, cùng trỏ về repo này. Cấu hình nằm trong `apps/<app>/wrangler.jsonc`, `name` phải trùng tên Worker trên Cloudflare.
 
-- Root Directory: `apps/home` (hoặc `apps/<ten-khach>`)
-- Framework: Next.js, các mục còn lại để mặc định
+Trang chủ (Worker `everus`):
+
+- Path: `/`
+- Build command: `pnpm --filter home build`
+- Deploy command: `npx wrangler deploy --config apps/home/wrangler.jsonc`
 
 App `home` xuất HTML tĩnh ra `apps/home/out`, nên cũng đặt được lên hosting tĩnh bất kỳ.
 
