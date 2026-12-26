@@ -1,147 +1,154 @@
-import { BetelArt } from "@/components/betel-art";
-import { contact, site } from "@/lib/site";
+import Image from "next/image";
+import { Icon, Rings, Wordmark } from "@/components/art";
+import { Header } from "@/components/header";
+import { Collection, SampleButton } from "@/components/invitations";
+import { contact, site, zaloUrl } from "@/lib/site";
 
-const nav = [
-  { href: "#ten-goi", label: "Tên gọi" },
-  { href: "#thiep", label: "Trong thiệp" },
-  { href: "#cach-lam", label: "Cách làm" },
-];
+const benefits = [
+  ["pen", "Thiết kế riêng", "Theo câu chuyện của hai bạn"],
+  ["mobile", "Tối ưu di động", "Không cần cài ứng dụng"],
+  ["approval", "Duyệt trước khi gửi", "Xem và góp ý trực tiếp"],
+  ["send", "Dễ dàng chia sẻ", "Qua Zalo, Messenger, email"],
+] as const;
 
 const features = [
-  { title: "Ngày giờ và địa điểm", text: "Lễ gia tiên, lễ cưới, tiệc nhà trai, tiệc nhà gái. Khách bấm một cái là mở bản đồ chỉ đường." },
-  { title: "Chuyện của hai bạn", text: "Gặp nhau thế nào, cầu hôn ra sao, kể bằng lời của chính hai bạn." },
-  { title: "Album ảnh cưới", text: "Ảnh cưới và ảnh đời thường, xem vừa vặn trên điện thoại." },
-  { title: "Xác nhận tham dự", text: "Khách báo có đến hay không ngay trong thiệp, hai nhà dễ sắp bàn." },
-  { title: "Sổ lời chúc", text: "Bạn bè ở xa vẫn để lại được lời chúc cho hai bạn." },
-];
+  ["photo", "Album ảnh và chuyện tình", "Từ tấm ảnh đầu tiên chụp chung đến bộ ảnh cưới, hai bạn chọn những kỷ niệm muốn kể với khách mời."],
+  ["pin", "Lịch cưới và bản đồ", "Ghi rõ từng buổi lễ, giờ đón khách và địa chỉ hai nhà. Khách chạm vào địa điểm để mở chỉ đường."],
+  ["calendar", "Xác nhận tham dự", "Khách báo có thể đến dự ngay trong thiệp, giúp hai nhà dự tính số bàn tiệc."],
+  ["heart", "Sổ lời chúc", "Dành một khoảng nhỏ để bạn bè, người thân ở gần hay xa đều có thể gửi vài dòng mừng ngày cưới."],
+] as const;
 
 const steps = [
-  { title: "Kể cho Everus nghe", text: "Hai bạn gửi tên, ngày cưới, địa điểm, ảnh và phong cách mình thích." },
-  { title: "Xem và chỉnh thiệp", text: "Everus dựng bản đầu tiên, hai bạn xem trên điện thoại rồi góp ý." },
-  { title: "Gửi link đi mời", text: `Thiệp có địa chỉ riêng dạng ten-hai-ban.${site.domain}, gửi qua Zalo hay Messenger đều được.` },
+  ["Chia sẻ ý tưởng", "Nhắn Everus mẫu bạn thích, ngày cưới và những điều bạn muốn có trên thiệp để được tư vấn và báo giá."],
+  ["Cùng hoàn thiện thiệp", "Gửi ảnh và thông tin buổi lễ. Everus dựng bản xem thử để hai bạn kiểm tra từng chi tiết và góp ý."],
+  ["Gửi lời mời", "Khi hai bạn ưng ý, Everus bàn giao đường dẫn riêng. Chỉ cần sao chép và gửi cùng lời nhắn đến từng vị khách."],
 ];
 
-const contactLinks = [
-  contact.zalo && { href: `https://zalo.me/${contact.zalo}`, label: "Nhắn Zalo" },
-  contact.facebook && { href: contact.facebook, label: "Nhắn Facebook" },
-].filter((link) => !!link);
-
-const wrap = "mx-auto w-full max-w-[1240px] px-5 md:px-10";
+const questions = [
+  ["Làm thiệp cưới online hết bao nhiêu?", "Hãy gửi Everus mẫu thiệp bạn thích cùng những phần cần thiết kế riêng. Everus sẽ báo giá theo yêu cầu để hai bạn cân nhắc trước khi đặt."],
+  ["Cần chuẩn bị gì để bắt đầu?", "Hai bạn có thể bắt đầu với tên cô dâu, chú rể, ngày cưới và một mẫu thiệp ưng ý. Khi làm thiệp, hãy chuẩn bị thêm giờ, địa điểm từng buổi lễ, ảnh và lời mời."],
+  ["Có thể làm thiệp cho cả hai nhà không?", "Có. Hai bạn gửi lịch và địa chỉ của từng nhà để Everus trình bày riêng từng buổi lễ, kèm đường dẫn bản đồ tương ứng."],
+  ["Mình có được xem trước và yêu cầu chỉnh sửa?", "Có. Everus gửi bản xem thử để hai bạn mở trên điện thoại, rà lại tên, ngày giờ, địa điểm và góp ý trước khi gửi cho khách."],
+  ["Khách mời có cần tải ứng dụng không?", `Khách chỉ cần mở đường dẫn dạng minhanh-hoangnam.${site.domain} bằng trình duyệt trên điện thoại hoặc máy tính.`],
+];
 
 export default function HomePage() {
   return (
-    <>
-      <header className="bg-paper">
-        <div className={`${wrap} flex h-18 items-center justify-between`}>
-          <a href="#" className="py-2 font-display text-3xl text-son">{site.name}</a>
-          <nav aria-label="Chính" className="flex items-center gap-7">
-            {nav.map((item) => (
-              <a key={item.href} href={item.href} className="hidden py-3 underline-offset-4 hover:underline md:block">{item.label}</a>
-            ))}
-            <a href="#lien-he" className="py-3 font-semibold underline-offset-4 hover:underline">Liên hệ</a>
-          </nav>
-        </div>
-      </header>
-
+    <div id="trang-chu">
+      <Header />
       <main>
-        <section className="overflow-hidden">
-          <div className={`${wrap} grid md:min-h-[min(calc(100svh-4.5rem),780px)] md:grid-cols-2`}>
-            <div className="self-center pt-8 pb-10 md:py-16 md:pr-8">
-              <h1 className="font-display text-5xl leading-[1.12] text-balance text-son lg:text-7xl lg:leading-[1.08]">
-                Bên nhau mãi mãi
-              </h1>
-              <p className="mt-6 max-w-[34ch] text-lg leading-relaxed lg:text-xl">
-                Thiệp cưới online làm riêng cho hai bạn. Gửi một đường link, cả nhà và bạn bè đều có thiệp trong tay.
-              </p>
-              <a
-                href={contactLinks.length > 0 ? "#lien-he" : "#thiep"}
-                className="mt-8 inline-flex min-h-12 items-center rounded-full bg-son px-7 font-semibold text-paper hover:bg-son-deep"
-              >
-                {contactLinks.length > 0 ? "Đặt thiệp cưới" : "Xem trong thiệp có gì"}
-              </a>
-            </div>
-            <div className="relative -mx-5 h-[115vw] max-h-[620px] md:mx-0 md:h-auto md:max-h-none">
-              <BetelArt className="absolute inset-0 size-full md:overflow-visible" />
-            </div>
+        <section className="hero">
+          <div className="hero-image">
+            <Image unoptimized src="/images/loi-moi.webp" width={1402} height={1122} fetchPriority="high"
+              loading="eager" alt="Thiệp cưới Minh Anh và Hoàng Nam trên điện thoại đặt cạnh phong bì đỏ và nhẫn cưới" />
           </div>
-        </section>
-
-        <section id="ten-goi" className="bg-leaf text-paper">
-          <div className={`${wrap} grid gap-8 py-16 md:grid-cols-2 md:gap-16 md:py-24`}>
-            <h2 className="font-display text-4xl leading-tight text-balance lg:text-5xl">
-              Ever và us, mãi mãi và chúng mình
-            </h2>
-            <div className="max-w-[60ch] space-y-4 text-lg leading-relaxed">
-              <p>
-                Everus ghép từ hai chữ ever và us, nghĩa là bên nhau mãi mãi. Người Việt mình cũng có một hình ảnh
-                nói đúng điều đó: dây trầu quấn quanh thân cau.
-              </p>
-              <p>
-                Trong sự tích trầu cau, người chồng hóa thành cây cau, người vợ hóa thành dây trầu, không rời nhau
-                nữa. Mâm cưới có trầu cau cũng là vì vậy.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section id="thiep" className="bg-paper">
-          <div className={`${wrap} py-16 md:py-24`}>
-            <h2 className="font-display text-4xl leading-tight text-son lg:text-5xl">Trong thiệp có gì</h2>
-            <dl className="mt-10 border-t border-leaf/25">
-              {features.map((item) => (
-                <div key={item.title} className="grid gap-1 border-b border-leaf/25 py-6 md:grid-cols-2 md:gap-16">
-                  <dt className="font-display text-2xl">{item.title}</dt>
-                  <dd className="max-w-[60ch] leading-relaxed">{item.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        <section id="cach-lam">
-          <div className={`${wrap} py-16 md:py-24`}>
-            <h2 className="font-display text-4xl leading-tight text-son lg:text-5xl">Ba bước là có thiệp</h2>
-            <ol className="mt-10 grid gap-10 md:grid-cols-3">
-              {steps.map((step) => (
-                <li key={step.title} className="min-w-0">
-                  <h3 className="font-display text-2xl">{step.title}</h3>
-                  <p className="mt-2 leading-relaxed wrap-break-word">{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section id="lien-he" className="bg-son text-paper">
-          <div className={`${wrap} py-16 md:py-24`}>
-            <h2 className="max-w-[18ch] font-display text-4xl leading-tight text-balance lg:text-6xl lg:leading-[1.12]">
-              Hai bạn sắp cưới? Kể Everus nghe với
-            </h2>
-            {contactLinks.length > 0 ? (
-              <div className="mt-8 flex flex-wrap gap-3">
-                {contactLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="inline-flex min-h-12 items-center rounded-full bg-paper px-7 font-semibold text-son-deep hover:bg-blush"
-                  >
-                    {link.label}
-                  </a>
-                ))}
+          <div className="wrap hero-inner">
+            <div className="hero-copy">
+              <p className="eyebrow"><Rings /> Thiệp cưới online</p>
+              <h1>Một lời mời,<br /><em>một đời bên nhau
+                <svg className="flourish" viewBox="0 0 220 32" fill="none" aria-hidden="true">
+                  <path pathLength="1" d="M2 27Q61 4 170 13C199 16 196 27 188 20C171 6 189-3 193 13C205-6 219 3 198 18Q187 26 182 30" />
+                </svg>
+              </em></h1>
+              <p className="intro">Everus thiết kế thiệp cưới online từ những bức ảnh và câu chuyện của hai bạn. Một đường link gửi trọn lời mời đến những người thương.</p>
+              <div className="actions">
+                <a className="button" href="#mau-thiep">Khám phá mẫu thiệp <Icon name="arrow" /></a>
+                <SampleButton index={0} compact />
               </div>
-            ) : (
-              <p className="mt-6 text-lg">Sắp nhận đặt thiệp. Hẹn gặp hai bạn sớm tại {site.domain}.</p>
-            )}
+            </div>
+          </div>
+        </section>
+
+        <div className="benefits">
+          <ul className="wrap">
+            {benefits.map(([icon, title, text]) => (
+              <li key={title}>
+                <Icon name={icon} />
+                <div><h3>{title}</h3><p>{text}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <section id="mau-thiep" className="wrap section collection">
+          <div className="section-title">
+            <p className="eyebrow">Bộ sưu tập</p>
+            <h2>Chọn một <em>phong cách riêng</em></h2>
+            <p>Mở từng mẫu để xem thiệp như một vị khách trong ngày vui của bạn.</p>
+          </div>
+          <Collection />
+        </section>
+
+        <section id="tinh-nang" className="feature-section">
+          <div className="wrap section feature-grid">
+            <div className="portrait">
+              <Image unoptimized src="/images/ngay-cuoi.webp" width={1000} height={1250} alt="Cô dâu đeo nhẫn cưới bên bó hoa trắng" />
+              <p>Ever &amp; Us</p>
+            </div>
+            <div>
+              <p className="eyebrow">Tính năng</p>
+              <h2>Trong thiệp <em>có gì?</em></h2>
+              <ul className="features">
+                {features.map(([icon, title, text]) => (
+                  <li key={title}><Icon name={icon} /><div><h3>{title}</h3><p>{text}</p></div></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="quy-trinh" className="wrap section process">
+          <div className="section-title">
+            <p className="eyebrow">Quy trình đặt thiệp</p>
+            <h2>Ba bước để <em>gửi lời mời</em></h2>
+          </div>
+          <ol>
+            {steps.map(([title, text], i) => (
+              <li key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{text}</p></li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="cau-hoi" className="wrap section faq">
+          <div>
+            <p className="eyebrow">Giải đáp</p>
+            <h2>Câu hỏi <em>thường gặp</em></h2>
+          </div>
+          <div>
+            {questions.map(([question, answer]) => (
+              <details key={question} name="question">
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section id="lien-he" className="contact">
+          <div className="wrap section">
+            <Rings />
+            <h2>Cùng Everus viết <em>lời mời của bạn</em></h2>
+            <p>{zaloUrl || contact.facebook
+              ? "Gửi ngày cưới và mẫu thiệp bạn thích để Everus tư vấn thiết kế và báo giá."
+              : "Sắp nhận đặt thiệp. Hẹn gặp hai bạn tại " + site.domain + "."}</p>
+            <div className="actions">
+              {zaloUrl && (
+                <>
+                  <a className="button" href={zaloUrl} target="_blank" rel="noopener noreferrer"><Icon name="chat" /> Nhắn Zalo cho Everus</a>
+                  <a className="telephone" href={`tel:${contact.zalo}`}>{contact.zalo.replace(/(\d{4})(\d{3})(\d{3})/, "$1 $2 $3")}</a>
+                </>
+              )}
+              {contact.facebook && <a className="button" href={contact.facebook}>Nhắn Facebook</a>}
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="bg-leaf-deep text-paper">
-        <div className={`${wrap} flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-8`}>
-          <span className="font-display text-2xl">{site.name}</span>
-          <span>Thiệp cưới online, {site.domain}</span>
-        </div>
+      <footer className="wrap">
+        <Wordmark />
+        <span>© {site.name} · Thiệp cưới online</span>
+        <a href="#trang-chu">Về đầu trang <Icon name="arrow" /></a>
       </footer>
-    </>
+    </div>
   );
 }

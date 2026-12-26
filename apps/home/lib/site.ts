@@ -3,11 +3,12 @@ export const site = {
   domain: "everus.io.vn",
   url: "https://everus.io.vn",
   description:
-    "Everus làm thiệp cưới online cho từng cặp đôi. Khách mời mở một đường link là thấy ngày cưới, đường đi và album của hai bạn.",
+    "Khám phá mẫu thiệp cưới online của Everus. Thiết kế riêng với ảnh và câu chuyện của hai bạn, kèm bản đồ, xác nhận tham dự và sổ lời chúc.",
 };
 
-// Để trống thì trang chủ không hiện nút tương ứng.
 export const contact = {
-  zalo: "", // số điện thoại Zalo, ví dụ "0900000000"
-  facebook: "", // link đầy đủ, ví dụ "https://facebook.com/..."
+  zalo: "0866791931",
+  facebook: "",
 };
+
+export const zaloUrl = contact.zalo ? `https://zalo.me/${contact.zalo}` : "";

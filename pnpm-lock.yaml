@@ -14,6 +14,15 @@ importers:
 
   apps/home:
     dependencies:
+      '@fontsource-variable/cormorant-garamond':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/be-vietnam-pro':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/great-vibes':
+        specifier: ^6.0.0
+        version: 6.0.0
       next:
         specifier: 16.4.6
         version: 16.4.6(@types/node@24.19.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -51,6 +60,15 @@ packages:
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
+
+  '@fontsource-variable/cormorant-garamond@6.0.0':
+    resolution: {integrity: sha512-jifNsQ0XmbxFXe2EfXI1HeG0guLUHkfgphxnokdWElnI65j6udTHHWkrTeUYQTs/34jhfUNbczqc5Qfk9NBKSQ==}
+
+  '@fontsource/be-vietnam-pro@6.0.0':
+    resolution: {integrity: sha512-xPZyp1JShiYr+xbwc+L4aE0zr9k4WHPClP9FEknza/0vXQeziR0+Wi3COlNDKV8hqfHjMGFhGqUYvVhlDD7rjA==}
+
+  '@fontsource/great-vibes@6.0.0':
+    resolution: {integrity: sha512-NPYyyzMPjre7PK3K8Abcwh3yLHgDOza8TSeqFW30llAi7EniVGUW9wqkSqY6IeibbN4NVD7gFUCcM/fJU7rkmQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -637,6 +655,12 @@ snapshots:
     dependencies:
       tslib: 2.9.1
     optional: true
+
+  '@fontsource-variable/cormorant-garamond@6.0.0': {}
+
+  '@fontsource/be-vietnam-pro@6.0.0': {}
+
+  '@fontsource/great-vibes@6.0.0': {}
 
   '@img/colour@1.1.0':
     optional: true

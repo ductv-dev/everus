@@ -1,21 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, Yeseva_One } from "next/font/google";
+import "@fontsource-variable/cormorant-garamond/wght.css";
+import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+import "@fontsource/great-vibes/latin.css";
+import "@fontsource/great-vibes/vietnamese.css";
+import "@fontsource/be-vietnam-pro/latin-400.css";
+import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+import "@fontsource/be-vietnam-pro/latin-500.css";
+import "@fontsource/be-vietnam-pro/vietnamese-500.css";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const yeseva = Yeseva_One({
-  weight: "400",
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-yeseva",
-});
-
-const beVietnam = Be_Vietnam_Pro({
-  weight: ["400", "600"],
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-be-vietnam",
-});
-
-const title = "Everus | Thiệp cưới online";
+const title = "Everus | Thiệp cưới online thiết kế riêng";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -29,15 +24,16 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "vi_VN",
     type: "website",
+    images: [{ url: "/images/loi-moi.webp", alt: "Thiệp cưới online Everus" }],
   },
 };
 
-export const viewport: Viewport = { themeColor: "#f9d9dc" };
+export const viewport: Viewport = { themeColor: "#fffaf5" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={`${yeseva.variable} ${beVietnam.variable}`}>
-      <body className="bg-blush font-sans text-leaf-deep antialiased">{children}</body>
+    <html lang="vi">
+      <body>{children}</body>
     </html>
   );
 }
