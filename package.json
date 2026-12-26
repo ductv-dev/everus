@@ -1,0 +1,16 @@
+{
+  "name": "everus",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter home dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "turbo": "^2.8.17"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

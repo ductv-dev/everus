@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #f9d9dc;
+  --color-paper: #fffaf8;
+  --color-leaf: #17483a;
+  --color-leaf-deep: #0f352a;
+  --color-son: #c21f3a;
+  --color-son-deep: #a3162e;
+  --font-display: var(--font-yeseva), Georgia, serif;
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

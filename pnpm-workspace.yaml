@@ -1,0 +1,6 @@
+packages:
+  - "apps/*"
+
+# Ảnh được xuất tĩnh nên không cần chạy script cài đặt của sharp.
+allowBuilds:
+  sharp: false

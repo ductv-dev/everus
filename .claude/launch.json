@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "home",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "home", "exec", "next", "dev", "--port", "3100"],
+      "port": 3100
+    }
+  ]
+}
