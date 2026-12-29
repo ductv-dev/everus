@@ -1,0 +1,45 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "everus-studio",
+	"main": "server/index.ts",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"directory": "./out",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/api/*",
+			"/i/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "everus",
+			"database_id": "281c0ada-2a62-4f40-b84b-19b648a9acf4"
+		},
+		{
+			"binding": "everus",
+			"database_name": "everus",
+			"database_id": "281c0ada-2a62-4f40-b84b-19b648a9acf4",
+			"remote": true
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "everus-media"
+		}
+	],
+	"triggers": {
+		"crons": [
+			"0 1 * * *"
+		]
+	},
+	"vars": {
+		"APP_URL": "https://app.everus.io.vn",
+		"PUBLIC_URL": "https://everus.io.vn"
+	}
+}

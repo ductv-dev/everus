@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { contact, zaloUrl } from "@/lib/site";
+import { site } from "@/lib/site";
 import { Icon } from "./art";
 
 const invitations = [
@@ -102,13 +102,9 @@ export function SampleButton({ index, compact = false }: { index: number; compac
             <button aria-label="Đóng thiệp" onClick={() => dialog.current?.close()}><Icon name="close" /></button>
           </div>
           {preview && <div className="preview-scroll"><Preview sample={sample} /></div>}
-          {zaloUrl || contact.facebook ? (
-            <a className="button" href={zaloUrl || contact.facebook} target="_blank" rel="noopener noreferrer">
-              Hỏi về mẫu này qua {zaloUrl ? "Zalo" : "Facebook"} <Icon name="external" />
-            </a>
-          ) : (
-            <button className="button" onClick={() => dialog.current?.close()}>Quay lại</button>
-          )}
+          <a className="button" href={`${site.studio}/?theme=${sample.id}`}>
+            Dùng mẫu này <Icon name="arrow" />
+          </a>
         </div>
       </dialog>
     </>

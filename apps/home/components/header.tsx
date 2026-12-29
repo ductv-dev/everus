@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon, Wordmark } from "./art";
+import { site } from "@/lib/site";
 
 const nav = [
   ["trang-chu", "Trang chủ"],
@@ -63,7 +64,9 @@ export function Header() {
             <a key={id} href={`#${id}`} aria-current={id === active ? "location" : undefined}>{label}</a>
           ))}
         </nav>
-        <a className="button header-action" href="#lien-he">Tư vấn đặt thiệp <Icon name="external" /></a>
+        <a className="button header-action" href={site.studio}>
+          Tạo thiệp <Icon name="external" />
+        </a>
       </div>
     </header>
   );

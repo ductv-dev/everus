@@ -1,8 +1,12 @@
 {
   "name": "everus",
+  "main": "./worker.mjs",
+  "services": [{ "binding": "STUDIO", "service": "everus-studio" }],
   "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["assets_navigation_has_no_effect"],
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
   }
 }

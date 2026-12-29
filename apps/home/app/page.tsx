@@ -19,17 +19,17 @@ const features = [
 ] as const;
 
 const steps = [
-  ["Chia sẻ ý tưởng", "Nhắn Everus mẫu bạn thích, ngày cưới và những điều bạn muốn có trên thiệp để được tư vấn và báo giá."],
-  ["Cùng hoàn thiện thiệp", "Gửi ảnh và thông tin buổi lễ. Everus dựng bản xem thử để hai bạn kiểm tra từng chi tiết và góp ý."],
-  ["Gửi lời mời", "Khi hai bạn ưng ý, Everus bàn giao đường dẫn riêng. Chỉ cần sao chép và gửi cùng lời nhắn đến từng vị khách."],
+  ["Chọn mẫu thiệp", "Mở mẫu bạn thích rồi chọn “Dùng mẫu này”. Đăng nhập bằng email để lưu thiệp của hai bạn."],
+  ["Viết lời mời", "Thêm ảnh cưới, điền lịch và địa điểm từng buổi lễ. Sắp xếp các phần rồi xem trước thiệp trên điện thoại."],
+  ["Gửi lời mời", "Xuất bản và sao chép đường dẫn để gửi đến từng vị khách. Khi cần chỉnh sửa, bạn vẫn giữ được link cũ."],
 ];
 
 const questions = [
-  ["Làm thiệp cưới online hết bao nhiêu?", "Hãy gửi Everus mẫu thiệp bạn thích cùng những phần cần thiết kế riêng. Everus sẽ báo giá theo yêu cầu để hai bạn cân nhắc trước khi đặt."],
+  ["Làm thiệp cưới online hết bao nhiêu?", "Bạn có thể tạo và xuất bản thiệp miễn phí với các kiểu cơ bản. Các kiểu nâng cao có nhãn Pro và cho phép xem thử trước khi nâng cấp."],
   ["Cần chuẩn bị gì để bắt đầu?", "Hai bạn có thể bắt đầu với tên cô dâu, chú rể, ngày cưới và một mẫu thiệp ưng ý. Khi làm thiệp, hãy chuẩn bị thêm giờ, địa điểm từng buổi lễ, ảnh và lời mời."],
-  ["Có thể làm thiệp cho cả hai nhà không?", "Có. Hai bạn gửi lịch và địa chỉ của từng nhà để Everus trình bày riêng từng buổi lễ, kèm đường dẫn bản đồ tương ứng."],
-  ["Mình có được xem trước và yêu cầu chỉnh sửa?", "Có. Everus gửi bản xem thử để hai bạn mở trên điện thoại, rà lại tên, ngày giờ, địa điểm và góp ý trước khi gửi cho khách."],
-  ["Khách mời có cần tải ứng dụng không?", `Khách chỉ cần mở đường dẫn dạng minhanh-hoangnam.${site.domain} bằng trình duyệt trên điện thoại hoặc máy tính.`],
+  ["Có thể làm thiệp cho cả hai nhà không?", "Có. Bạn có thể thêm nhiều buổi lễ, mỗi buổi có thời gian, địa điểm và đường dẫn bản đồ riêng."],
+  ["Mình có được xem trước và chỉnh sửa?", "Có. Bạn có thể lưu nháp và xem trước. Khách mời chỉ thấy thay đổi sau khi bạn xuất bản lại."],
+  ["Khách mời có cần tải ứng dụng không?", "Khách chỉ cần mở đường dẫn thiệp bằng trình duyệt trên điện thoại hoặc máy tính."],
 ];
 
 export default function HomePage() {
@@ -50,9 +50,9 @@ export default function HomePage() {
                   <path pathLength="1" d="M2 27Q61 4 170 13C199 16 196 27 188 20C171 6 189-3 193 13C205-6 219 3 198 18Q187 26 182 30" />
                 </svg>
               </em></h1>
-              <p className="intro">Everus thiết kế thiệp cưới online từ những bức ảnh và câu chuyện của hai bạn. Một đường link gửi trọn lời mời đến những người thương.</p>
+              <p className="intro">Tự tay tạo thiệp cưới online từ những bức ảnh và câu chuyện của hai bạn. Một đường link gửi trọn lời mời đến những người thương.</p>
               <div className="actions">
-                <a className="button" href="#mau-thiep">Khám phá mẫu thiệp <Icon name="arrow" /></a>
+                <a className="button" href={site.studio}>Tạo thiệp miễn phí <Icon name="arrow" /></a>
                 <SampleButton index={0} compact />
               </div>
             </div>
@@ -99,7 +99,7 @@ export default function HomePage() {
 
         <section id="quy-trinh" className="wrap section process">
           <div className="section-title">
-            <p className="eyebrow">Quy trình đặt thiệp</p>
+            <p className="eyebrow">Cách tạo thiệp</p>
             <h2>Ba bước để <em>gửi lời mời</em></h2>
           </div>
           <ol>

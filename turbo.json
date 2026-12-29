@@ -2,6 +2,8 @@
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
     "build": {
+      "env": ["NEXT_PUBLIC_STUDIO_URL"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/home/public/images/**"],
       "outputs": [".next/**", "!.next/cache/**", "out/**"]
     },
     "typecheck": {}

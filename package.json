@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "pnpm --filter home dev",
+    "studio": "pnpm --filter studio dev",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck"
   },

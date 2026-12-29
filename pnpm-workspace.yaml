@@ -4,3 +4,5 @@ packages:
 # Ảnh được xuất tĩnh nên không cần chạy script cài đặt của sharp.
 allowBuilds:
   sharp: false
+  esbuild: true
+  workerd: true
