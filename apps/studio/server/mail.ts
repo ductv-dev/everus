@@ -2,8 +2,10 @@ import { betterAuth } from "better-auth";
 import { emailOTP } from "better-auth/plugins/email-otp";
 import { anniversary, localDay } from "../lib/invitation.ts";
 import type { Env } from "./db";
+import { publicBase } from "./links.ts";
+import { anniversaryEmail, loginEmail, OTP_MINUTES, type Email } from "./mail-templates.ts";
 
-async function send(env: Env, to: string, subject: string, text: string, key: string) {
+async function send(env: Env, to: string, message: Email, key: string) {
   if (!env.RESEND_API_KEY || !env.MAIL_FROM) throw new Error("Chưa cấu hình Resend");
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -12,7 +14,7 @@ async function send(env: Env, to: string, subject: string, text: string, key: st
       Authorization: "Bearer " + env.RESEND_API_KEY,
       "Idempotency-Key": key,
     },
-    body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, text }),
+    body: JSON.stringify({ from: env.MAIL_FROM, to: [to], ...message }),
   });
   if (!res.ok) throw new Error("Resend: " + res.status);
 }
@@ -29,6 +31,7 @@ export function auth(env: Env, localInbox?: (code: string) => void) {
     plugins: [
       emailOTP({
         storeOTP: "hashed",
+        expiresIn: OTP_MINUTES * 60,
         async sendVerificationOTP({ email, otp, type }) {
           if (type !== "sign-in") throw new Error("Chỉ hỗ trợ đăng nhập");
           if (localOTP(env)) {
@@ -36,13 +39,7 @@ export function auth(env: Env, localInbox?: (code: string) => void) {
             else console.log("[Everus local]", email, otp);
             return;
           }
-          await send(
-            env,
-            email,
-            "Mã đăng nhập Everus",
-            "Mã của bạn là " + otp + ". Mã có hiệu lực trong 5 phút.",
-            crypto.randomUUID(),
-          );
+          await send(env, email, loginEmail(env.APP_URL, otp), crypto.randomUUID());
         },
       }),
     ],
@@ -55,11 +52,21 @@ export async function anniversaries(env: Env, now: number) {
   const day = localDay(now),
     year = Number(day.slice(0, 4));
   const rows = await env.DB.prepare(
-    `SELECT i.id, u.email, i.unsubscribe,
+    `SELECT i.id, u.email, i.unsubscribe, i.live, i.slug,
+    json_extract(i.published,'$.first') AS first, json_extract(i.published,'$.second') AS second,
     substr(json_extract(i.published,'$.events['||json_extract(i.published,'$.primary')||'].at'),1,10) AS wedding
     FROM invitations i JOIN user u ON u.id=i.owner
     WHERE i.notify=1 AND i.pro=1 AND i.published IS NOT NULL AND u.emailVerified=1`,
-  ).all<{ id: string; email: string; unsubscribe: string; wedding: string }>();
+  ).all<{
+    id: string;
+    email: string;
+    unsubscribe: string;
+    live: number;
+    slug: string;
+    first: string;
+    second: string;
+    wedding: string;
+  }>();
   for (const row of rows.results) {
     if (!anniversary(row.wedding, day)) continue;
     const claim = await env.DB.prepare(
@@ -73,11 +80,14 @@ export async function anniversaries(env: Env, now: number) {
       await send(
         env,
         row.email,
-        "Chúc mừng kỷ niệm ngày cưới!",
-        "Everus chúc hai bạn một ngày kỷ niệm thật hạnh phúc!\n\nNgừng nhận thư: " +
-          env.APP_URL +
-          "/?stop=" +
-          row.unsubscribe,
+        anniversaryEmail(env.APP_URL, {
+          first: row.first,
+          second: row.second,
+          wedding: row.wedding,
+          years: year - Number(row.wedding.slice(0, 4)),
+          invitationUrl: row.live ? publicBase(env) + "/" + encodeURIComponent(row.slug) : undefined,
+          unsubscribeUrl: env.APP_URL + "/?stop=" + encodeURIComponent(row.unsubscribe),
+        }),
         "anniversary/" + row.id + "/" + year,
       );
       await env.DB.prepare("UPDATE deliveries SET sent=? WHERE invitation=? AND year=?")

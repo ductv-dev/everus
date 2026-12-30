@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
+import { anniversaryEmail, loginEmail } from "../server/mail-templates.ts";
 import {
   blank,
   invitationSchema,
@@ -82,6 +83,28 @@ test("a payment only upgrades the matching invitation, revision stored atomicall
   assert.equal(db.prepare("SELECT version FROM revisions").get().version, 2);
 });
 
+test("login email keeps a leading zero and a copyable code in HTML and plain text", () => {
+  const message = loginEmail("https://app.everus.io.vn", "012345");
+  assert.doesNotMatch(message.subject, /012345/);
+  assert.match(message.html, />012345<\/td>/);
+  assert.match(message.text, /012345/);
+  for (const body of [message.html, message.text]) assert.match(body, /5 phút/);
+});
+
+test("anniversary email escapes names and links in HTML", () => {
+  const message = anniversaryEmail("https://app.everus.io.vn", {
+    first: "An & <b>",
+    second: "Bình",
+    wedding: "2027-12-18",
+    years: 3,
+    unsubscribeUrl: "https://app.everus.io.vn/?stop=a&b=c",
+  });
+  assert.doesNotMatch(message.html, /<b>/);
+  assert.match(message.html, /An &amp; &lt;b&gt;/);
+  assert.match(message.html, /stop=a&amp;b=c/);
+  assert.match(message.text, /An & <b> & Bình/);
+});
+
 test("anniversary cron requires opt-in, sends once per year and honors cancellation", async (t) => {
   const { anniversaries } = await import("../server/mail.ts");
   const database = new DatabaseSync(":memory:");
@@ -93,7 +116,8 @@ test("anniversary cron requires opt-in, sends once per year and honors cancellat
     "INSERT INTO invitations(id,owner,slug,draft,updated,pro,notify,published,unsubscribe) VALUES('i','u','slug','{}',0,1,0,?,'test-code')";
   database.prepare(sql).run(JSON.stringify(snapshot(sample())));
   const env = {
-    APP_URL: "http://localhost:8791",
+    APP_URL: "https://app.everus.io.vn",
+    PUBLIC_URL: "https://everus.io.vn/",
     RESEND_API_KEY: "test",
     MAIL_FROM: "a@example.test",
     DB: {
@@ -119,9 +143,20 @@ test("anniversary cron requires opt-in, sends once per year and honors cancellat
   await anniversaries(env, day);
   assert.equal(calls.length, 1);
   assert.deepEqual(calls[0].to, ["a@example.test"]);
-  assert.match(calls[0].text, /stop=test-code/);
-  database.exec("UPDATE invitations SET notify=0,unsubscribe=NULL");
+  for (const body of [calls[0].text, calls[0].html]) {
+    assert.match(body, /An.*Bình/);
+    assert.match(body, /1 năm ngày cưới/);
+    assert.match(body, /18\.12\.2027/);
+    assert.ok(body.includes("https://app.everus.io.vn/?stop=test-code"));
+    assert.doesNotMatch(body, /Xem lại thiệp cưới|\/slug/);
+  }
+  database.exec("UPDATE invitations SET live=1");
   await anniversaries(env, Date.parse("2029-12-18T01:00:00Z"));
-  assert.equal(calls.length, 1);
+  assert.equal(calls.length, 2);
+  assert.ok(calls[1].html.includes('href="https://everus.io.vn/slug"'));
+  assert.ok(calls[1].text.includes("https://everus.io.vn/slug"));
+  database.exec("UPDATE invitations SET notify=0,unsubscribe=NULL");
+  await anniversaries(env, Date.parse("2030-12-18T01:00:00Z"));
+  assert.equal(calls.length, 2);
   database.close();
 });

@@ -6,6 +6,7 @@ import { drizzle } from "drizzle-orm/d1";
 import { z } from "zod";
 import { cards, catalog, type Bindings, type Env } from "./db";
 import { auth, localOTP, anniversaries } from "./mail";
+import { publicBase } from "./links";
 import { checkout, price, reconcile, webhook } from "./payment";
 import {
   layoutOf,
@@ -69,11 +70,6 @@ app.post("/api/stop/:token", async (c) => {
     .run();
   return c.json({ ok: true });
 });
-
-function publicBase(env: Env) {
-  if (!env.PUBLIC_URL || new URL(env.APP_URL).hostname === "localhost") return env.APP_URL + "/i";
-  return env.PUBLIC_URL.replace(/\/+$/, "");
-}
 
 async function published(env: Env, slug: string) {
   const row = await env.DB.prepare("SELECT published FROM invitations WHERE slug=? AND live=1")

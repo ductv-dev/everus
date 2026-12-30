@@ -8,6 +8,7 @@ import { join } from "node:path";
 import assert from "node:assert/strict";
 import { PayOS } from "@payos/node";
 import { blank } from "../lib/invitation.ts";
+import { loginEmail } from "../server/mail-templates.ts";
 
 const dir = mkdtempSync(join(tmpdir(), "everus-test-"));
 // Keep service bindings isolated from other running Wrangler dev sessions.
@@ -74,6 +75,13 @@ try {
   });
   for (let i = 0; i < 150 && !logs.includes("Ready on"); i++) await wait(100);
   assert.ok(logs.includes("Ready on"), "Wrangler failed to start");
+  const email = loginEmail(origin, "012345");
+  for (const [, src] of email.html.matchAll(/<img src="([^"]+)"/g)) {
+    assert.equal(new URL(src).origin, origin);
+    const image = await fetch(src);
+    assert.equal(image.status, 200);
+    assert.match(image.headers.get("content-type"), /^image\/png/);
+  }
   home = spawn(cli, ["dev", "--config", "../home/wrangler.jsonc", "--local", "--port", "8792"], {
     stdio: ["ignore", "pipe", "pipe"],
   });
